@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hindsight Turned History Into Working State</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8f6ef;
+      --paper: #fffefb;
+      --ink: #1f2933;
+      --muted: #5b6b77;
+      --accent: #0f766e;
+      --accent-soft: #d8efe9;
+      --line: #e4ddd0;
+      --shadow: 0 18px 40px rgba(18, 33, 46, 0.12);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 12%, rgba(15, 118, 110, 0.16), transparent 24%),
+        radial-gradient(circle at 88% 6%, rgba(191, 120, 22, 0.14), transparent 20%),
+        linear-gradient(180deg, #f9f4e9 0%, #f5f8f4 48%, #f7f4ed 100%);
+      font-family: "Space Grotesk", sans-serif;
+      line-height: 1.65;
+    }
+
+    .container {
+      width: min(980px, 92vw);
+      margin: 0 auto;
+      padding: 34px 0 70px;
+    }
+
+    .hero {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: calc(var(--radius) + 8px);
+      box-shadow: var(--shadow);
+      padding: clamp(22px, 3.6vw, 42px);
+      position: relative;
+      overflow: hidden;
+      animation: rise 650ms ease both;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -70px;
+      top: -70px;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, rgba(15, 118, 110, 0.26), rgba(15, 118, 110, 0));
+      pointer-events: none;
+    }
+
+    .kicker {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(15, 118, 110, 0.23);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 6px 10px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "DM Serif Display", serif;
+      font-size: clamp(2rem, 5.1vw, 3.6rem);
+      line-height: 1.04;
+      letter-spacing: 0.2px;
+      max-width: 840px;
+    }
+
+    .subtitle {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 1.03rem;
+      max-width: 760px;
+    }
+
+    .meta {
+      margin-top: 18px;
+      font-size: 0.86rem;
+      color: #415261;
+    }
+
+    .article {
+      margin-top: 24px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: clamp(18px, 3vw, 38px);
+      animation: rise 900ms ease both;
+    }
+
+    .article p,
+    .article li {
+      font-size: 1rem;
+      color: #24333f;
+    }
+
+    h2 {
+      margin: 34px 0 10px;
+      font-family: "DM Serif Display", serif;
+      font-size: clamp(1.45rem, 3.2vw, 2rem);
+      line-height: 1.2;
+    }
+
+    h3 {
+      margin: 20px 0 8px;
+      font-size: 1.08rem;
+      color: #19394a;
+    }
+
+    ul,
+    ol {
+      margin: 10px 0 12px 22px;
+      padding: 0;
+    }
+
+    .quote {
+      margin: 16px 0;
+      border-left: 4px solid var(--accent);
+      background: #f4fbf8;
+      padding: 10px 14px;
+      border-radius: 10px;
+      color: #1a414e;
+      font-weight: 500;
+    }
+
+    .image-grid {
+      margin: 20px 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    figure {
+      margin: 0;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(20, 37, 51, 0.09);
+      transform: translateY(10px);
+      opacity: 0;
+      animation: reveal 500ms ease forwards;
+    }
+
+    figure:nth-child(2) { animation-delay: 60ms; }
+    figure:nth-child(3) { animation-delay: 100ms; }
+    figure:nth-child(4) { animation-delay: 140ms; }
+    figure:nth-child(5) { animation-delay: 180ms; }
+    figure:nth-child(6) { animation-delay: 220ms; }
+    figure:nth-child(7) { animation-delay: 260ms; }
+    figure:nth-child(8) { animation-delay: 300ms; }
+    figure:nth-child(9) { animation-delay: 340ms; }
+    figure:nth-child(10) { animation-delay: 380ms; }
+    figure:nth-child(11) { animation-delay: 420ms; }
+    figure:nth-child(12) { animation-delay: 460ms; }
+    figure:nth-child(13) { animation-delay: 500ms; }
+
+    figure img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      display: block;
+      background: #ebe6db;
+    }
+
+    figcaption {
+      font-size: 0.8rem;
+      color: #4f6070;
+      padding: 8px 10px 10px;
+    }
+
+    .closing {
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ebf7f4, #fdf6ea);
+      border: 1px solid #dce8df;
+    }
+
+    .link {
+      color: #0d635d;
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 2px solid rgba(13, 99, 93, 0.3);
+    }
+
+    .link:hover { border-bottom-color: rgba(13, 99, 93, 0.7); }
+
+    @keyframes reveal {
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes rise {
+      from { transform: translateY(16px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @media (max-width: 700px) {
+      .container { width: 94vw; padding-top: 22px; }
+      .article { padding: 18px 14px 24px; }
+      figure img { height: 190px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <span class="kicker">Project Case Study</span>
+      <h1>Hindsight Turned History Into Working State</h1>
+      <p class="subtitle">
+        We used to treat chat history as dead logs. Then we started treating memory as active state, and our AI project manager went from reactive replies to reliable coordination.
+      </p>
+      <p class="meta">By Project Team • March 23, 2026 • Source article converted to web format</p>
+    </section>
+
+    <article class="article">
+      <p>
+        This project is a real-time AI group project manager, but not in the usual dashboard-and-forms style.
+        It is a chat-first workspace where teams collaborate naturally and the AI converts conversation into structured project execution.
+      </p>
+
+      <h2>What We Actually Built</h2>
+      <ul>
+        <li>Teams collaborate inside shared workspaces.</li>
+        <li>An AI agent assigns tasks, tracks progress, and manages flow.</li>
+        <li>Memory persists across sessions using Hindsight.</li>
+      </ul>
+
+      <div class="quote">The system behaves less like a tool and more like a stateful teammate.</div>
+
+      <div class="image-grid" aria-label="Project screenshots group 1">
+        <figure><img src="assets/images/page-01-img-01.jpg" alt="Project image from article page 1" loading="lazy"><figcaption>Image from article page 1</figcaption></figure>
+        <figure><img src="assets/images/page-01-img-02.png" alt="Project image from article page 1" loading="lazy"><figcaption>Image from article page 1</figcaption></figure>
+        <figure><img src="assets/images/page-02-img-01.png" alt="Project image from article page 2" loading="lazy"><figcaption>Image from article page 2</figcaption></figure>
+      </div>
+
+      <h2>User Flow: What Actually Happens</h2>
+
+      <h3>1) Authentication with Google</h3>
+      <p>
+        Users sign in directly with Google OAuth. Backend token verification maps identity to user records.
+        No manual password handling, no friction-heavy onboarding.
+      </p>
+
+      <h3>2) Workspace creation or join</h3>
+      <p>
+        Users either create a team workspace or join one with a short code. That code is critical because it becomes both the workspace ID and the memory scope boundary.
+      </p>
+
+      <h3>3) Workspace entry</h3>
+      <p>
+        As soon as users enter, they see channels, members, and a welcome from AI. The assistant already behaves with context because recall starts from the beginning of interaction.
+      </p>
+
+      <div class="image-grid" aria-label="Project screenshots group 2">
+        <figure><img src="assets/images/page-02-img-02.png" alt="Project image from article page 2" loading="lazy"><figcaption>Image from article page 2</figcaption></figure>
+        <figure><img src="assets/images/page-03-img-01.png" alt="Project image from article page 3" loading="lazy"><figcaption>Image from article page 3</figcaption></figure>
+        <figure><img src="assets/images/page-04-img-01.png" alt="Project image from article page 4" loading="lazy"><figcaption>Image from article page 4</figcaption></figure>
+      </div>
+
+      <h3>4) Group chat drives all execution</h3>
+      <p>
+        A simple message like, "We need to build a hotel management system" triggers a full pipeline:
+      </p>
+      <ol>
+        <li>Message saved in MongoDB.</li>
+        <li>Message retained in Hindsight memory.</li>
+        <li>Relevant memory recalled.</li>
+        <li>LLM generates structured task output.</li>
+        <li>Tasks are parsed and persisted.</li>
+      </ol>
+
+      <h3>5) Assigned tasks are generated from chat</h3>
+      <p>
+        Tasks include title, description, assigned user, status, and sprint. No manual form entry. Users simply talk in natural language and the state updates automatically.
+      </p>
+
+      <h3>6) My Tasks channel gives personal context</h3>
+      <p>
+        Private user-to-AI context allows prompts like "What am I working on today?" with consistent answers based on scoped memory.
+      </p>
+
+      <div class="image-grid" aria-label="Project screenshots group 3">
+        <figure><img src="assets/images/page-04-img-02.png" alt="Project image from article page 4" loading="lazy"><figcaption>Image from article page 4</figcaption></figure>
+        <figure><img src="assets/images/page-04-img-03.png" alt="Project image from article page 4" loading="lazy"><figcaption>Image from article page 4</figcaption></figure>
+        <figure><img src="assets/images/page-06-img-01.png" alt="Project image from article page 6" loading="lazy"><figcaption>Image from article page 6</figcaption></figure>
+      </div>
+
+      <h3>7) Real-world changes stay coherent</h3>
+      <p>
+        When members are removed, the system reassigns tasks, updates the team, and enforces access changes. The AI can do this cleanly because it remembers prior ownership and decisions.
+      </p>
+
+      <h2>The Core Technical Story: Memory vs Logs</h2>
+      <p>
+        Just storing full chat logs and sending everything to the model was not enough. It increased context pressure and made behavior inconsistent over time.
+      </p>
+      <p>
+        Hindsight changed that pattern by moving from full-history replay to selective recall.
+      </p>
+      <div class="quote">Before: Chat as static history. After: Memory as active decision state.</div>
+
+      <div class="image-grid" aria-label="Project screenshots group 4">
+        <figure><img src="assets/images/page-07-img-01.png" alt="Project image from article page 7" loading="lazy"><figcaption>Image from article page 7</figcaption></figure>
+        <figure><img src="assets/images/page-08-img-01.png" alt="Project image from article page 8" loading="lazy"><figcaption>Image from article page 8</figcaption></figure>
+        <figure><img src="assets/images/page-08-img-02.png" alt="Project image from article page 8" loading="lazy"><figcaption>Image from article page 8</figcaption></figure>
+      </div>
+
+      <h2>What Improved</h2>
+      <ol>
+        <li>Task consistency improved and random reassignment dropped.</li>
+        <li>Conversation continuity improved with fewer repeated clarifications.</li>
+        <li>Multi-user coordination became more reliable.</li>
+      </ol>
+
+      <h2>Lessons We Would Reuse</h2>
+      <ul>
+        <li>Logs are not enough without retrieval.</li>
+        <li>Scope memory early by workspace.</li>
+        <li>Keep memory separate from source-of-truth task state.</li>
+        <li>Start simple; do not overengineer retrieval too early.</li>
+      </ul>
+
+      <div class="image-grid" aria-label="Project screenshots group 5">
+        <figure><img src="assets/images/page-09-img-01.png" alt="Project image from article page 9" loading="lazy"><figcaption>Image from article page 9</figcaption></figure>
+      </div>
+
+      <h2>Closing Thought</h2>
+      <p>
+        This project did not make the model smarter. It changed how we treated history.
+        Once history became retrievable working state, the agent stopped feeling stateless and started operating with continuity and intent.
+      </p>
+
+      <div class="closing">
+        Explore deeper:
+        <a class="link" href="https://github.com/DhanushShetty110/ai-project-manager" target="_blank" rel="noopener noreferrer">github.com/DhanushShetty110/ai-project-manager</a>
+      </div>
+    </article>
+  </main>
+</body>
+</html>
